@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>كنيسة النور — بيت الرب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2c3e50;
+    --secondary: #c9a961;
+    --accent: #8b6f47;
+    --bg: #faf8f3;
+    --bg-alt: #ffffff;
+    --text: #2c3e50;
+    --text-muted: #6b7280;
+    --border: #e5e0d5;
+    --shadow: 0 4px 20px rgba(44, 62, 80, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Amiri', serif;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+    transition: all 0.3s ease;
+  }
+
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text);
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-links a:hover { color: var(--secondary); }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--primary);
+  }
+
+  .lang-switcher {
+    display: flex;
+    gap: 6px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    margin-right: 12px;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--secondary);
+    color: white;
+  }
+
+  html[dir="ltr"] body {
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  html[dir="ltr"] .lang-switcher {
+    margin-right: 0;
+    margin-left: 12px;
+  }
+
+  /* Gospel Bar */
+  .gospel-bar {
+    margin-top: 72px;
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 50%, #3a4f6a 100%);
+    color: white;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--secondary);
+  }
+
+  .gospel-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 50%, rgba(201,169,97,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 30% 30%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 60% 70%, rgba(201,169,97,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 85% 40%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 95% 80%, rgba(201,169,97,0.5), transparent);
+    pointer-events: none;
+  }
+
+  .gospel-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .gospel-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+    box-shadow: 0 0 25px rgba(201,169,97,0.5);
+  }
+
+  .gospel-text {
+    flex: 1;
+  }
+
+  .gospel-label {
+    color: var(--secondary);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .gospel-verse {
+    font-family: 'Amiri', serif;
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.8;
+    margin-bottom: 6px;
+  }
+
+  .gospel-ref {
+    color: rgba(255,240,200,0.85);
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  .gospel-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .play-btn {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 22px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(201,169,97,0.4);
+  }
+
+  .play-btn:hover {
+    background: #b89651;
+    transform: translateY(-2px);
+  }
+
+  .play-btn.playing {
+    background: #c0392b;
+  }
+
+  .play-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: white;
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .next-verse-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .next-verse-btn:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--secondary);
+  }
+
+  @media (max-width: 768px) {
+    .gospel-container { flex-direction: column; text-align: center; }
+    .gospel-controls { flex-direction: row; }
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(180deg,
+      #060d1f 0%,
+      #0d1f4a 25%,
+      #1a3a7a 55%,
+      #3a6fbf 80%,
+      #87bce8 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 100px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Stars */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 8%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 40% 20%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 5%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 75% 12%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 18%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 90% 6%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 8%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 95% 22%, rgba(255,255,255,0.7) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+    animation: twinkle 5s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0%   { opacity: 0.7; }
+    100% { opacity: 1; }
+  }
+
+  /* Rotating rays */
+  .hero-rays {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg, rgba(255,230,130,0.25) 6deg, transparent 12deg,
+      rgba(255,245,180,0.2) 18deg, transparent 24deg,
+      rgba(255,230,130,0.28) 30deg, transparent 36deg,
+      rgba(255,245,180,0.22) 42deg, transparent 48deg,
+      rgba(255,230,130,0.25) 54deg, transparent 60deg,
+      rgba(255,245,180,0.2) 66deg, transparent 72deg,
+      rgba(255,230,130,0.28) 78deg, transparent 84deg,
+      rgba(255,245,180,0.22) 90deg, transparent 96deg,
+      rgba(255,230,130,0.25) 102deg, transparent 108deg,
+      rgba(255,245,180,0.2) 114deg, transparent 120deg,
+      rgba(255,230,130,0.28) 126deg, transparent 132deg,
+      rgba(255,245,180,0.22) 138deg, transparent 144deg,
+      rgba(255,230,130,0.25) 150deg, transparent 156deg,
+      rgba(255,245,180,0.2) 162deg, transparent 168deg,
+      rgba(255,230,130,0.28) 174deg, transparent 180deg,
+      rgba(255,245,180,0.22) 186deg, transparent 192deg,
+      rgba(255,230,130,0.25) 198deg, transparent 204deg,
+      rgba(255,245,180,0.2) 210deg, transparent 216deg,
+      rgba(255,230,130,0.28) 222deg, transparent 228deg,
+      rgba(255,245,180,0.22) 234deg, transparent 240deg,
+      rgba(255,230,130,0.25) 246deg, transparent 252deg,
+      rgba(255,245,180,0.2) 258deg, transparent 264deg,
+      rgba(255,230,130,0.28) 270deg, transparent 276deg,
+      rgba(255,245,180,0.22) 282deg, transparent 288deg,
+      rgba(255,230,130,0.25) 294deg, transparent 300deg,
+      rgba(255,245,180,0.2) 306deg, transparent 312deg,
+      rgba(255,230,130,0.28) 318deg, transparent 324deg,
+      rgba(255,245,180,0.22) 330deg, transparent 336deg,
+      rgba(255,230,130,0.25) 342deg, transparent 348deg,
+      rgba(255,245,180,0.2) 354deg, transparent 360deg
+    );
+    animation: rotateSlow 40s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Central glow behind Mary */
+  .hero-glow-bg {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(255,255,220,0.55) 0%,
+      rgba(255,220,100,0.35) 30%,
+      rgba(255,180,50,0.18) 55%,
+      transparent 75%
+    );
+    animation: glowPulse 3.5s ease-in-out infinite;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Mary wrapper */
+  .mary-wrapper {
+    position: relative;
+    z-index: 3;
+    margin-bottom: 10px;
+  }
+
+  .mary-img {
+    width: clamp(220px, 28vw, 360px);
+    height: auto;
+    filter:
+      drop-shadow(0 0 18px rgba(255,230,120,0.9))
+      drop-shadow(0 0 45px rgba(255,200,80,0.6))
+      drop-shadow(0 0 80px rgba(200,160,50,0.4));
+    animation: maryFloat 5s ease-in-out infinite;
+    display: block;
+  }
+
+  @keyframes maryFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-22px); }
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1);    }
+    50%       { opacity: 1;   transform: translate(-50%, -50%) scale(1.18); }
+  }
+
+  @keyframes rotateSlow {
+    from { transform: translate(-50%, -50%) rotate(0deg);   }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 3;
+    animation: fadeUp 1.2s ease;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 54px);
+    margin-bottom: 16px;
+    color: white;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+
+  .hero p {
+    font-size: clamp(15px, 2vw, 18px);
+    margin-bottom: 28px;
+    opacity: 0.92;
+    font-weight: 300;
+  }
+
+  .verse {
+    font-family: 'Amiri', serif;
+    font-style: italic;
+    border-top: 1px solid rgba(201, 169, 97, 0.4);
+    border-bottom: 1px solid rgba(201, 169, 97, 0.4);
+    padding: 14px 0;
+    margin: 20px auto;
+    max-width: 580px;
+    color: rgba(255,240,200,0.95);
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    border: 2px solid transparent;
+  }
+
+  .btn-primary {
+    background: var(--secondary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #b89651;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    border-color: white;
+  }
+
+  .btn-outline:hover {
+    background: white;
+    color: var(--primary);
+  }
+
+  /* Sections */
+  section {
+    padding: 100px 0;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    color: var(--secondary);
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .section-header h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--secondary);
+    margin: 0 auto;
+  }
+
+  /* About */
+  .about {
+    background: var(--bg-alt);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-text p {
+    margin-bottom: 18px;
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  .about-image {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+    height: 400px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 120px;
+    font-family: 'Amiri', serif;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 60px;
+  }
+
+  .value-card {
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .value-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--bg);
+    border: 2px solid var(--secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+    color: var(--secondary);
+  }
+
+  .value-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  .value-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  /* Schedule */
+  .schedule {
+    background: var(--bg);
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .schedule-card {
+    background: white;
+    padding: 30px 24px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--secondary);
+    transition: transform 0.3s ease;
+  }
+
+  .schedule-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .day-name {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    color: var(--primary);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .service-item:last-child { border-bottom: none; }
+
+  .service-name {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .service-time {
+    color: var(--secondary);
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--bg);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  /* News & Events */
+  .news {
+    background: var(--bg-alt);
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+
+  .news-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+  }
+
+  .news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(44, 62, 80, 0.15);
+  }
+
+  .news-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 60px;
+  }
+
+  .news-content {
+    padding: 24px;
+  }
+
+  .news-date {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .news-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 20px;
+  }
+
+  .news-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .read-more {
+    color: var(--secondary);
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  /* Gallery */
+  .gallery {
+    background: var(--bg);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.4s ease;
+    background: var(--bg-alt);
+    will-change: transform;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.1);
+  }
+
+  /* Scroll-triggered rotation */
+  .spin-on-scroll {
+    transition: transform 0.1s linear;
+  }
+
+  /* Donations */
+  .donations {
+    background: linear-gradient(135deg, var(--primary) 0%, #1a252f 100%);
+    color: white;
+    text-align: center;
+  }
+
+  .donations .section-header h2 { color: white; }
+
+  .donations-content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .donations p {
+    margin-bottom: 30px;
+    opacity: 0.9;
+    font-size: 17px;
+  }
+
+  .donation-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 40px 0;
+  }
+
+  .donation-amount {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(201, 169, 97, 0.4);
+    padding: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .donation-amount:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    transform: translateY(-3px);
+  }
+
+  /* Contact */
+  .contact {
+    background: var(--bg-alt);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .info-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary);
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .info-item h4 {
+    color: var(--primary);
+    margin-bottom: 4px;
+    font-size: 18px;
+  }
+
+  .info-item p {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  .map {
+    background: var(--bg);
+    border-radius: 8px;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 18px;
+    border: 1px solid var(--border);
+    background-image:
+      linear-gradient(45deg, var(--border) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--border) 25%, transparent 25%);
+    background-size: 20px 20px;
+  }
+
+  /* Footer */
+  footer {
+    background: #1a252f;
+    color: white;
+    padding: 50px 0 20px;
+    text-align: center;
+  }
+
+  .footer-content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .footer-cross {
+    font-size: 40px;
+    color: var(--secondary);
+    margin-bottom: 16px;
+  }
+
+  footer h3 {
+    margin-bottom: 12px;
+    color: white;
+  }
+
+  footer p {
+    opacity: 0.7;
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .social {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .social a {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .social a:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+  }
+
+  .copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    font-size: 13px;
+    opacity: 0.6;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .about-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .donation-options {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      background: white;
+      flex-direction: column;
+      padding: 20px;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+    .nav-links.active { display: flex; }
+    section { padding: 60px 0; }
+    .about-image { height: 280px; font-size: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-container">
+    <a href="#home" class="logo">
+      <span class="logo-icon">✛</span>
+      <span data-i18n="brand">كنيسة النور</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="#about" data-i18n="nav.about">من نحن</a></li>
+      <li><a href="#schedule" data-i18n="nav.schedule">المواعيد</a></li>
+      <li><a href="#news" data-i18n="nav.news">الأخبار</a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery">المعرض</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">تواصل</a></li>
+    </ul>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="ar" onclick="switchLanguage('ar')">العربية</button>
+      <button class="lang-btn" data-lang="sv" onclick="switchLanguage('sv')">Svenska</button>
+    </div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- Gospel Bar -->
+<div class="gospel-bar">
+  <div class="gospel-container">
+    <div class="gospel-icon">✛</div>
+    <div class="gospel-text">
+      <div class="gospel-label" data-i18n="gospel.label">من الإنجيل المقدس</div>
+      <div class="gospel-verse" id="gospelVerse">"أَنَا هُوَ نُورُ الْعَالَمِ. مَنْ يَتْبَعْنِي فَلاَ يَمْشِي فِي الظُّلْمَةِ، بَلْ يَكُونُ لَهُ نُورُ الْحَيَاةِ"</div>
+      <div class="gospel-ref" id="gospelRef">— يوحنا 8:12</div>
+    </div>
+    <div class="gospel-controls">
+      <button class="play-btn" id="playBtn" onclick="toggleGospelAudio()">
+        <span class="play-icon" id="playIcon">▶</span>
+        <span id="playLabel" data-i18n="gospel.listen">استمع للآية</span>
+      </button>
+      <button class="next-verse-btn" onclick="nextVerse()" data-i18n="gospel.next">آية أخرى ↺</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-rays"></div>
+  <div class="hero-glow-bg"></div>
+
+  <div class="mary-wrapper">
+    <img src="1.png" alt="السيدة العذراء مريم" class="mary-img spin-on-scroll" />
+  </div>
+
+  <div class="hero-content">
+    <h1 data-i18n="hero.title">أهلاً بكم في بيت الرب</h1>
+    <p data-i18n="hero.subtitle">مجتمع مؤمن يجمعنا حب المسيح والخدمة لبعضنا البعض</p>
+    <div class="verse">
+      <span data-i18n="hero.verse">"تَعَالَوْا إِلَيَّ يَا جَمِيعَ الْمُتْعَبِينَ وَالثَّقِيلِي الأَحْمَالِ، وَأَنَا أُرِيحُكُمْ"</span>
+      <br><small style="opacity: 0.8;" data-i18n="hero.verseRef">— متى 11:28</small>
+    </div>
+    <div class="btn-group">
+      <a href="#schedule" class="btn btn-primary" data-i18n="hero.btnSchedule">مواعيد القداديس</a>
+      <a href="#contact" class="btn btn-outline" data-i18n="hero.btnContact">تواصل معنا</a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-i18n="about.label">من نحن</div>
+      <h2 data-i18n="about.title">كنيستنا</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-i18n="about.p1">كنيسة النور هي بيت روحي يجتمع فيه المؤمنون للصلاة والتعليم والمشاركة في الأسرار المقدسة. تأسست الكنيسة منذ عام 1985 وتخدم المجتمع المحلي بكل محبة وإخلاص.</p>
+        <p data-i18n="about.p2">نؤمن بأن الكنيسة ليست مجرد مبنى، بل عائلة روحية تجمع المؤمنين من كل الأعمار والخلفيات. نسعى لتقديم بيئة دافئة ومحبة للجميع.</p>
+        <p data-i18n="about.p3">ندعوكم لتكونوا جزءاً من عائلتنا، للنمو معاً في الإيمان والمحبة وخدمة الآخرين.</p>
+      </div>
+      <div class="about-image">✛</div>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">♥</div>
+        <h3 data-i18n="value.love">المحبة</h3>
+        <p data-i18n="value.loveDesc">نسعى لأن نكون مجتمعاً يعكس محبة المسيح للجميع دون استثناء</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">✛</div>
+        <h3 data-i18n="value.faith">الإيمان</h3>
+        <p data-i18n="value.faithDesc">نتمسك بتعاليم الكتاب المقدس ونعيش الإيمان في حياتنا اليومية</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">☘</div>
+        <h3 data-i18n="value.service">الخدمة</h3>
+        <p data-i18n="value.serviceDesc">نخدم بعضنا البعض والمجتمع المحلي بكل تواضع وإخلاص</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Schedule -->
+<section class="schedule" id="schedule">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-i18n="schedule.label">مواعيد الخدمات</div>
+      <h2 data-i18n="schedule.title">القداديس والصلوات</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <div class="day-name" data-i18n="day.sun">الأحد</div>
+        <div class="service-item">
+          <span class="service-name" data-i18n="svc.divineLiturgy">القداس الإلهي</span>
+          <span class="service-time" data-i18n="time.9am">9:00 ص</span>
+        </div>
+        <div class="service-item">
+          <span class="service-name" data-i18n="svc.sundaySchool">مدارس الأحد</span>
+          <span class="service-time" data-i18n="time.11am">11:00 ص</span>
+        </div>
+        <div class="service-item">
+          <span class="service-name" data-i18n="svc.evePrayer">صلاة المساء</span>
+          <span class="service-time" data-i18n="time.6pm">6:00 م</span>
+        </div>
+      </div>
+
+      <div class="schedule-card">
+        <div class="day-name" data-i18n="day.wed">الأربعاء</div>
+        <div class="service-item">
+          <span class="service-name" data-i18n="svc.bibleStudy">درس الكتاب المقدس</span>
+          <span class="service-time" data-i18n="time.7pm">7:00 م</span>
+        </div>
+        <div class="service-item">
+          <span class="service-name" data-i18n="svc.youth">اجتماع الشباب</span>
+          <span class="service-time" data-i18n="time.830pm">8:30 م</span>
+        </div>
+      </div>
+
+      <div class="schedule-card">
+        <div class="day-name" data-i18n="day.fri">الجمعة</div>
+        <div class="service-item">
+          <span class="service-name" data-i18n="svc.morningPrayer">صلاة السحرية</span>
+          <span class="service-time" data-i18n="time.7am">7:00 ص</span>
+        </div>
+        <div class="service-item">
+          <span class="service-name" data-i18n="svc.women">اجتماع السيدات</span>
+          <span class="service-time" data-i18n="time.5pm">5:00 م</span>
+        </div>
+        <div class="service-item">
+          <span class="service-name" data-i18n="svc.scouts">صلاة الكشافة</span>
+          <span class="service-time" data-i18n="time.730pm">7:30 م</span>
+        </div>
+      </div>
+
+      <div class="schedule-card">
+        <div class="day-name" data-i18n="day.sat">السبت</div>
+        <div class="service-item">
+          <span class="service-name" data-i18n="svc.eveMass">قداس مسائي</span>
+          <span class="service-time" data-i18n="time.630pm">6:30 م</span>
+        </div>
+        <div class="service-item">
+          <span class="service-name" data-i18n="svc.choir">جوقة الكنيسة</span>
+          <span class="service-time" data-i18n="time.8pm">8:00 م</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- News -->
+<section class="news" id="news">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-i18n="news.label">جديدنا</div>
+      <h2 data-i18n="news.title">الأخبار والفعاليات</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-image">✦</div>
+        <div class="news-content">
+          <div class="news-date" data-i18n="news.date1">15 يونيو 2026</div>
+          <h3 data-i18n="news.title1">احتفال عيد العنصرة</h3>
+          <p data-i18n="news.desc1">ندعوكم للمشاركة في احتفالات عيد العنصرة المجيد مع قداس احتفالي وأنشطة عائلية مميزة...</p>
+          <a href="#" class="read-more" data-i18n="news.readMore">اقرأ المزيد ←</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-image">♫</div>
+        <div class="news-content">
+          <div class="news-date" data-i18n="news.date2">22 يونيو 2026</div>
+          <h3 data-i18n="news.title2">أمسية ترانيم روحية</h3>
+          <p data-i18n="news.desc2">أمسية روحية مميزة مع جوقة الكنيسة وضيوف من جوقات أخرى لتمجيد اسم الرب بالترانيم...</p>
+          <a href="#" class="read-more" data-i18n="news.readMore">اقرأ المزيد ←</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-image">☘</div>
+        <div class="news-content">
+          <div class="news-date" data-i18n="news.date3">1 يوليو 2026</div>
+          <h3 data-i18n="news.title3">المخيم الصيفي للأطفال</h3>
+          <p data-i18n="news.desc3">ينطلق المخيم الصيفي السنوي للأطفال بأنشطة ترفيهية وتعليمية وروحانية لمدة أسبوعين...</p>
+          <a href="#" class="read-more" data-i18n="news.readMore">اقرأ المزيد ←</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-i18n="gallery.label">من حياتنا</div>
+      <h2 data-i18n="gallery.title">معرض الصور</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="2.png" alt="صورة من الكنيسة" class="spin-on-scroll" /></div>
+      <div class="gallery-item"><img src="3.png" alt="صورة من الكنيسة" class="spin-on-scroll" /></div>
+      <div class="gallery-item"><img src="4.png" alt="صورة من الكنيسة" class="spin-on-scroll" /></div>
+      <div class="gallery-item"><img src="5.png" alt="صورة من الكنيسة" class="spin-on-scroll" /></div>
+      <div class="gallery-item"><img src="6.png" alt="صورة من الكنيسة" class="spin-on-scroll" /></div>
+      <div class="gallery-item"><img src="7.png" alt="صورة من الكنيسة" class="spin-on-scroll" /></div>
+      <div class="gallery-item"><img src="8.png" alt="صورة من الكنيسة" class="spin-on-scroll" /></div>
+      <div class="gallery-item"><img src="9.png" alt="صورة من الكنيسة" class="spin-on-scroll" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- Donations -->
+<section class="donations" id="donations">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" style="color: var(--secondary);" data-i18n="donate.label">تبرعك يصنع الفرق</div>
+      <h2 data-i18n="donate.title">دعم الكنيسة</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="donations-content">
+      <p data-i18n="donate.desc">تبرعاتكم تساعدنا في خدمة المجتمع وصيانة الكنيسة ودعم الأنشطة الروحية والاجتماعية والإنسانية. كل مساهمة، مهما كانت بسيطة، تصنع فرقاً حقيقياً.</p>
+
+      <div class="donation-options">
+        <div class="donation-amount">$25</div>
+        <div class="donation-amount">$50</div>
+        <div class="donation-amount">$100</div>
+      </div>
+
+      <a href="#" class="btn btn-primary" data-i18n="donate.btn">تبرع الآن</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-i18n="contact.label">تواصل معنا</div>
+      <h2 data-i18n="contact.title">زورونا</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-item">
+          <div class="info-icon">⌂</div>
+          <div>
+            <h4 data-i18n="contact.address">العنوان</h4>
+            <p>
+              Rotebrokyrkans Församling<br>
+              <span data-i18n="contact.country">Rotebro، السويد</span><br>
+              <a href="https://www.google.com/maps/place/Rotebrokyrkans+F%C3%B6rsamling/@59.4760838,17.9081772,17z" target="_blank" rel="noopener" style="color: var(--secondary); font-size: 14px;" data-i18n="contact.openMap">افتح في خرائط جوجل ↗</a>
+            </p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">☎</div>
+          <div>
+            <h4 data-i18n="contact.phone">الهاتف</h4>
+            <p>+1 (234) 567-8900<br>+1 (234) 567-8901</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉</div>
+          <div>
+            <h4 data-i18n="contact.email">البريد الإلكتروني</h4>
+            <p>info@church.example<br>pastor@church.example</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">◷</div>
+          <div>
+            <h4 data-i18n="contact.hours">ساعات المكتب</h4>
+            <p data-i18n="contact.hoursText">الإثنين - الجمعة: 9:00 ص - 5:00 م<br>السبت: 10:00 ص - 2:00 م</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="map" style="padding: 0; overflow: hidden; background: none; background-image: none;">
+        <iframe
+          src="https://www.google.com/maps?q=Rotebrokyrkans+F%C3%B6rsamling,59.4760838,17.9081772&z=16&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0; min-height: 350px; border-radius: 8px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="موقع كنيسة Rotebrokyrkans Församling">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-cross">✛</div>
+      <h3 data-i18n="brand">كنيسة النور</h3>
+      <p data-i18n="footer.verse">"أَنَا هُوَ نُورُ الْعَالَمِ. مَنْ يَتْبَعْنِي فَلاَ يَمْشِي فِي الظُّلْمَةِ"</p>
+
+      <div class="social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">◉</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="WhatsApp">✆</a>
+      </div>
+
+      <div class="copyright" data-i18n="footer.copyright">
+        © 2026 كنيسة النور. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('active');
+  }
+
+  // ========== نظام تبديل اللغة ==========
+  const translations = {
+    ar: {
+      'brand': 'كنيسة النور',
+      'nav.home': 'الرئيسية',
+      'nav.about': 'من نحن',
+      'nav.schedule': 'المواعيد',
+      'nav.news': 'الأخبار',
+      'nav.gallery': 'المعرض',
+      'nav.contact': 'تواصل',
+      'gospel.label': 'من الإنجيل المقدس',
+      'gospel.listen': 'استمع للآية',
+      'gospel.next': 'آية أخرى ↺',
+      'hero.title': 'أهلاً بكم في بيت الرب',
+      'hero.subtitle': 'مجتمع مؤمن يجمعنا حب المسيح والخدمة لبعضنا البعض',
+      'hero.verse': '"تَعَالَوْا إِلَيَّ يَا جَمِيعَ الْمُتْعَبِينَ وَالثَّقِيلِي الأَحْمَالِ، وَأَنَا أُرِيحُكُمْ"',
+      'hero.verseRef': '— متى 11:28',
+      'hero.btnSchedule': 'مواعيد القداديس',
+      'hero.btnContact': 'تواصل معنا',
+      'about.label': 'من نحن',
+      'about.title': 'كنيستنا',
+      'about.p1': 'كنيسة النور هي بيت روحي يجتمع فيه المؤمنون للصلاة والتعليم والمشاركة في الأسرار المقدسة. تأسست الكنيسة منذ عام 1985 وتخدم المجتمع المحلي بكل محبة وإخلاص.',
+      'about.p2': 'نؤمن بأن الكنيسة ليست مجرد مبنى، بل عائلة روحية تجمع المؤمنين من كل الأعمار والخلفيات. نسعى لتقديم بيئة دافئة ومحبة للجميع.',
+      'about.p3': 'ندعوكم لتكونوا جزءاً من عائلتنا، للنمو معاً في الإيمان والمحبة وخدمة الآخرين.',
+      'value.love': 'المحبة',
+      'value.loveDesc': 'نسعى لأن نكون مجتمعاً يعكس محبة المسيح للجميع دون استثناء',
+      'value.faith': 'الإيمان',
+      'value.faithDesc': 'نتمسك بتعاليم الكتاب المقدس ونعيش الإيمان في حياتنا اليومية',
+      'value.service': 'الخدمة',
+      'value.serviceDesc': 'نخدم بعضنا البعض والمجتمع المحلي بكل تواضع وإخلاص',
+      'schedule.label': 'مواعيد الخدمات',
+      'schedule.title': 'القداديس والصلوات',
+      'day.sun': 'الأحد', 'day.wed': 'الأربعاء', 'day.fri': 'الجمعة', 'day.sat': 'السبت',
+      'svc.divineLiturgy': 'القداس الإلهي',
+      'svc.sundaySchool': 'مدارس الأحد',
+      'svc.evePrayer': 'صلاة المساء',
+      'svc.bibleStudy': 'درس الكتاب المقدس',
+      'svc.youth': 'اجتماع الشباب',
+      'svc.morningPrayer': 'صلاة السحرية',
+      'svc.women': 'اجتماع السيدات',
+      'svc.scouts': 'صلاة الكشافة',
+      'svc.eveMass': 'قداس مسائي',
+      'svc.choir': 'جوقة الكنيسة',
+      'time.9am': '9:00 ص', 'time.11am': '11:00 ص', 'time.6pm': '6:00 م',
+      'time.7pm': '7:00 م', 'time.830pm': '8:30 م', 'time.7am': '7:00 ص',
+      'time.5pm': '5:00 م', 'time.730pm': '7:30 م', 'time.630pm': '6:30 م', 'time.8pm': '8:00 م',
+      'news.label': 'جديدنا',
+      'news.title': 'الأخبار والفعاليات',
+      'news.date1': '15 يونيو 2026',
+      'news.title1': 'احتفال عيد العنصرة',
+      'news.desc1': 'ندعوكم للمشاركة في احتفالات عيد العنصرة المجيد مع قداس احتفالي وأنشطة عائلية مميزة...',
+      'news.date2': '22 يونيو 2026',
+      'news.title2': 'أمسية ترانيم روحية',
+      'news.desc2': 'أمسية روحية مميزة مع جوقة الكنيسة وضيوف من جوقات أخرى لتمجيد اسم الرب بالترانيم...',
+      'news.date3': '1 يوليو 2026',
+      'news.title3': 'المخيم الصيفي للأطفال',
+      'news.desc3': 'ينطلق المخيم الصيفي السنوي للأطفال بأنشطة ترفيهية وتعليمية وروحانية لمدة أسبوعين...',
+      'news.readMore': 'اقرأ المزيد ←',
+      'gallery.label': 'من حياتنا',
+      'gallery.title': 'معرض الصور',
+      'donate.label': 'تبرعك يصنع الفرق',
+      'donate.title': 'دعم الكنيسة',
+      'donate.desc': 'تبرعاتكم تساعدنا في خدمة المجتمع وصيانة الكنيسة ودعم الأنشطة الروحية والاجتماعية والإنسانية. كل مساهمة، مهما كانت بسيطة، تصنع فرقاً حقيقياً.',
+      'donate.btn': 'تبرع الآن',
+      'contact.label': 'تواصل معنا',
+      'contact.title': 'زورونا',
+      'contact.address': 'العنوان',
+      'contact.country': 'Rotebro، السويد',
+      'contact.openMap': 'افتح في خرائط جوجل ↗',
+      'contact.phone': 'الهاتف',
+      'contact.email': 'البريد الإلكتروني',
+      'contact.hours': 'ساعات المكتب',
+      'contact.hoursText': 'الإثنين - الجمعة: 9:00 ص - 5:00 م<br>السبت: 10:00 ص - 2:00 م',
+      'footer.verse': '"أَنَا هُوَ نُورُ الْعَالَمِ. مَنْ يَتْبَعْنِي فَلاَ يَمْشِي فِي الظُّلْمَةِ"',
+      'footer.copyright': '© 2026 كنيسة النور. جميع الحقوق محفوظة.'
+    },
+    sv: {
+      'brand': 'Ljusets Kyrka',
+      'nav.home': 'Hem',
+      'nav.about': 'Om oss',
+      'nav.schedule': 'Tider',
+      'nav.news': 'Nyheter',
+      'nav.gallery': 'Galleri',
+      'nav.contact': 'Kontakt',
+      'gospel.label': 'Från det Heliga Evangeliet',
+      'gospel.listen': 'Lyssna på versen',
+      'gospel.next': 'Annan vers ↺',
+      'hero.title': 'Välkommen till Herrens Hus',
+      'hero.subtitle': 'En troende gemenskap förenad av Kristi kärlek och tjänst för varandra',
+      'hero.verse': '"Kom till mig, alla ni som är trötta och bär tunga bördor, så ska jag ge er vila"',
+      'hero.verseRef': '— Matteus 11:28',
+      'hero.btnSchedule': 'Gudstjänsttider',
+      'hero.btnContact': 'Kontakta oss',
+      'about.label': 'Om oss',
+      'about.title': 'Vår Kyrka',
+      'about.p1': 'Ljusets Kyrka är ett andligt hem där troende samlas för bön, undervisning och deltagande i de heliga sakramenten. Kyrkan grundades 1985 och tjänar lokalsamhället med kärlek och hängivenhet.',
+      'about.p2': 'Vi tror att kyrkan inte bara är en byggnad, utan en andlig familj som förenar troende i alla åldrar och bakgrunder. Vi strävar efter att skapa en varm och kärleksfull miljö för alla.',
+      'about.p3': 'Vi bjuder in dig att bli en del av vår familj, att växa tillsammans i tro, kärlek och tjänst för andra.',
+      'value.love': 'Kärlek',
+      'value.loveDesc': 'Vi strävar efter att vara en gemenskap som speglar Kristi kärlek till alla utan undantag',
+      'value.faith': 'Tro',
+      'value.faithDesc': 'Vi håller fast vid Bibelns lära och lever vår tro i vårt dagliga liv',
+      'value.service': 'Tjänst',
+      'value.serviceDesc': 'Vi tjänar varandra och lokalsamhället med ödmjukhet och hängivenhet',
+      'schedule.label': 'Gudstjänsttider',
+      'schedule.title': 'Mässor och Böner',
+      'day.sun': 'Söndag', 'day.wed': 'Onsdag', 'day.fri': 'Fredag', 'day.sat': 'Lördag',
+      'svc.divineLiturgy': 'Gudomliga Liturgin',
+      'svc.sundaySchool': 'Söndagsskola',
+      'svc.evePrayer': 'Aftonbön',
+      'svc.bibleStudy': 'Bibelstudium',
+      'svc.youth': 'Ungdomsmöte',
+      'svc.morningPrayer': 'Morgonbön',
+      'svc.women': 'Kvinnomöte',
+      'svc.scouts': 'Scoutbön',
+      'svc.eveMass': 'Aftonmässa',
+      'svc.choir': 'Kyrkokör',
+      'time.9am': '09:00', 'time.11am': '11:00', 'time.6pm': '18:00',
+      'time.7pm': '19:00', 'time.830pm': '20:30', 'time.7am': '07:00',
+      'time.5pm': '17:00', 'time.730pm': '19:30', 'time.630pm': '18:30', 'time.8pm': '20:00',
+      'news.label': 'Senaste',
+      'news.title': 'Nyheter och Evenemang',
+      'news.date1': '15 juni 2026',
+      'news.title1': 'Firande av Pingst',
+      'news.desc1': 'Vi bjuder in dig att delta i firandet av den heliga pingsten med en högtidlig mässa och särskilda familjeaktiviteter...',
+      'news.date2': '22 juni 2026',
+      'news.title2': 'Andlig Sångkväll',
+      'news.desc2': 'En särskild andlig kväll med kyrkokören och gästsångare från andra körer för att prisa Herrens namn med sång...',
+      'news.date3': '1 juli 2026',
+      'news.title3': 'Sommarläger för Barn',
+      'news.desc3': 'Det årliga sommarlägret för barn startar med rekreativa, pedagogiska och andliga aktiviteter under två veckor...',
+      'news.readMore': 'Läs mer →',
+      'gallery.label': 'Från vårt liv',
+      'gallery.title': 'Bildgalleri',
+      'donate.label': 'Din gåva gör skillnad',
+      'donate.title': 'Stöd Kyrkan',
+      'donate.desc': 'Era donationer hjälper oss att tjäna samhället, underhålla kyrkan och stödja andliga, sociala och humanitära aktiviteter. Varje bidrag, hur litet det än är, gör verklig skillnad.',
+      'donate.btn': 'Donera Nu',
+      'contact.label': 'Kontakta oss',
+      'contact.title': 'Besök oss',
+      'contact.address': 'Adress',
+      'contact.country': 'Rotebro, Sverige',
+      'contact.openMap': 'Öppna i Google Maps ↗',
+      'contact.phone': 'Telefon',
+      'contact.email': 'E-post',
+      'contact.hours': 'Kontorstider',
+      'contact.hoursText': 'Måndag - Fredag: 09:00 - 17:00<br>Lördag: 10:00 - 14:00',
+      'footer.verse': '"Jag är världens ljus. Den som följer mig ska inte vandra i mörkret"',
+      'footer.copyright': '© 2026 Ljusets Kyrka. Alla rättigheter förbehållna.'
+    }
+  };
+
+  let currentLang = 'ar';
+
+  function switchLanguage(lang) {
+    currentLang = lang;
+    const dict = translations[lang];
+
+    // ضبط الاتجاه واللغة
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    // تحديث عنوان الصفحة
+    document.title = lang === 'ar'
+      ? 'كنيسة النور — بيت الرب'
+      : 'Ljusets Kyrka — Herrens Hus';
+
+    // تطبيق الترجمات
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) {
+        el.innerHTML = dict[key];
+      }
+    });
+
+    // تحديث أزرار اللغة
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    // إيقاف الصوت إن كان شغالاً ثم تحديث الآية
+    if (typeof isPlaying !== 'undefined' && isPlaying) {
+      speechSynthesis.cancel();
+      isPlaying = false;
+      document.getElementById('playBtn').classList.remove('playing');
+      document.getElementById('playIcon').textContent = '▶';
+      document.getElementById('playLabel').textContent = dict['gospel.listen'];
+    }
+    refreshGospelVerse();
+  }
+
+  function refreshGospelVerse() {
+    const v = verses[currentLang][currentVerseIndex % verses[currentLang].length];
+    document.getElementById('gospelVerse').textContent = '"' + v.text + '"';
+    document.getElementById('gospelRef').textContent = v.ref;
+  }
+
+  // مكتبة الآيات (عربي + سويدي)
+  const verses = {
+    ar: [
+      { text: 'أَنَا هُوَ نُورُ الْعَالَمِ. مَنْ يَتْبَعْنِي فَلاَ يَمْشِي فِي الظُّلْمَةِ، بَلْ يَكُونُ لَهُ نُورُ الْحَيَاةِ', ref: '— يوحنا 8:12' },
+      { text: 'تَعَالَوْا إِلَيَّ يَا جَمِيعَ الْمُتْعَبِينَ وَالثَّقِيلِي الأَحْمَالِ، وَأَنَا أُرِيحُكُمْ', ref: '— متى 11:28' },
+      { text: 'لأَنَّهُ هكَذَا أَحَبَّ اللهُ الْعَالَمَ حَتَّى بَذَلَ ابْنَهُ الْوَحِيدَ، لِكَيْ لاَ يَهْلِكَ كُلُّ مَنْ يُؤْمِنُ بِهِ، بَلْ تَكُونُ لَهُ الْحَيَاةُ الأَبَدِيَّةُ', ref: '— يوحنا 3:16' },
+      { text: 'أَنَا هُوَ الطَّرِيقُ وَالْحَقُّ وَالْحَيَاةُ. لَيْسَ أَحَدٌ يَأْتِي إِلَى الآبِ إِلاَّ بِي', ref: '— يوحنا 14:6' },
+      { text: 'الرَّبُّ رَاعِيَّ فَلاَ يُعْوِزُنِي شَيْءٌ. فِي مَرَاعٍ خُضْرٍ يُرْبِضُنِي. إِلَى مِيَاهِ الرَّاحَةِ يُورِدُنِي', ref: '— مزمور 23:1-2' },
+      { text: 'كُلَّ شَيْءٍ أَسْتَطِيعُهُ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي', ref: '— فيلبي 4:13' },
+      { text: 'الْمَحَبَّةُ تَتَأَنَّى وَتَرْفُقُ. الْمَحَبَّةُ لاَ تَحْسِدُ. الْمَحَبَّةُ لاَ تَتَفَاخَرُ، وَلاَ تَنْتَفِخُ', ref: '— كورنثوس الأولى 13:4' },
+      { text: 'سَلاَمًا أَتْرُكُ لَكُمْ. سَلاَمِي أُعْطِيكُمْ. لَيْسَ كَمَا يُعْطِي الْعَالَمُ أُعْطِيكُمْ أَنَا', ref: '— يوحنا 14:27' }
+    ],
+    sv: [
+      { text: 'Jag är världens ljus. Den som följer mig ska inte vandra i mörkret utan ha livets ljus', ref: '— Johannes 8:12' },
+      { text: 'Kom till mig, alla ni som är trötta och bär tunga bördor, så ska jag ge er vila', ref: '— Matteus 11:28' },
+      { text: 'Så älskade Gud världen att han gav sin enfödde Son, för att var och en som tror på honom inte ska gå förlorad utan ha evigt liv', ref: '— Johannes 3:16' },
+      { text: 'Jag är vägen, sanningen och livet. Ingen kommer till Fadern utom genom mig', ref: '— Johannes 14:6' },
+      { text: 'Herren är min herde, mig ska intet fattas. Han låter mig vila på gröna ängar, han för mig till vatten där jag finner ro', ref: '— Psaltaren 23:1-2' },
+      { text: 'Allt förmår jag genom honom som ger mig kraft', ref: '— Filipperbrevet 4:13' },
+      { text: 'Kärleken är tålig och mild. Kärleken är inte avundsjuk, den skryter inte, den är inte uppblåst', ref: '— 1 Korinthierbrevet 13:4' },
+      { text: 'Frid lämnar jag åt er, min frid ger jag er. Inte ger jag er sådan frid som världen ger', ref: '— Johannes 14:27' }
+    ]
+  };
+
+  let currentVerseIndex = 0;
+  let currentUtterance = null;
+  let isPlaying = false;
+
+  // انتظار تحميل الأصوات (المتصفحات بتحملهم بشكل غير متزامن)
+  function getVoices() {
+    return new Promise((resolve) => {
+      let voices = speechSynthesis.getVoices();
+      if (voices.length) { resolve(voices); return; }
+      const timer = setTimeout(() => resolve(speechSynthesis.getVoices()), 1500);
+      speechSynthesis.onvoiceschanged = () => {
+        clearTimeout(timer);
+        resolve(speechSynthesis.getVoices());
+      };
+    });
+  }
+
+  function pickBestVoice(voices, lang) {
+    const prefix = lang === 'sv' ? 'sv' : 'ar';
+    const matches = voices.filter(v => v.lang.toLowerCase().startsWith(prefix));
+    if (!matches.length) return null;
+    // أولوية للأصوات المحلية ثم الافتراضية
+    return matches.find(v => v.localService && v.default)
+      || matches.find(v => v.localService)
+      || matches.find(v => v.default)
+      || matches[0];
+  }
+
+  function loadVoiceForLang(lang) {
+    const voices = speechSynthesis.getVoices();
+    return pickBestVoice(voices, lang);
+  }
+
+  function getStopLabel() {
+    return currentLang === 'sv' ? 'Stoppa' : 'إيقاف';
+  }
+
+  function getListenLabel() {
+    return translations[currentLang]['gospel.listen'];
+  }
+
+  async function toggleGospelAudio() {
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const playLabel = document.getElementById('playLabel');
+
+    if (isPlaying) {
+      speechSynthesis.cancel();
+      isPlaying = false;
+      playBtn.classList.remove('playing');
+      playIcon.textContent = '▶';
+      playLabel.textContent = getListenLabel();
+      return;
+    }
+
+    if (!('speechSynthesis' in window)) {
+      alert(currentLang === 'sv' ? 'Din webbläsare stöder inte taluppspelning' : 'متصفحك لا يدعم توليد الصوت');
+      return;
+    }
+
+    // انتظار تحميل الأصوات (مهم للسويدي على بعض المتصفحات)
+    const voices = await getVoices();
+    const voice = pickBestVoice(voices, currentLang);
+
+    // لو ما في صوت سويدي، نخبر المستخدم
+    if (currentLang === 'sv' && !voice) {
+      const installed = voices.map(v => `${v.name} (${v.lang})`).join('\n');
+      alert(
+        'Ingen svensk röst hittades i din webbläsare.\n\n' +
+        'För att höra svenska:\n' +
+        '• Windows: Inställningar → Tid och språk → Språk → Lägg till "Svenska" (med tal)\n' +
+        '• macOS: Systeminställningar → Tillgänglighet → Tal → Systemröst → svenska\n' +
+        '• Chrome/Edge har vanligtvis svenska online-röster\n\n' +
+        'Tillgängliga röster:\n' + (installed || '(inga)')
+      );
+      return;
+    }
+
+    const verseText = document.getElementById('gospelVerse').textContent
+      .replace(/"/g, '').trim();
+    const refText = document.getElementById('gospelRef').textContent
+      .replace(/—/g, '').trim();
+
+    const utter = new SpeechSynthesisUtterance(verseText + '. ' + refText);
+    utter.lang = currentLang === 'sv' ? 'sv-SE' : 'ar-SA';
+    utter.rate = currentLang === 'sv' ? 0.95 : 0.9;
+    utter.pitch = 1.0;
+    utter.volume = 1.0;
+    if (voice) utter.voice = voice;
+
+    utter.onstart = () => {
+      isPlaying = true;
+      playBtn.classList.add('playing');
+      playIcon.textContent = '■';
+      playLabel.textContent = getStopLabel();
+    };
+
+    utter.onend = () => {
+      isPlaying = false;
+      playBtn.classList.remove('playing');
+      playIcon.textContent = '▶';
+      playLabel.textContent = getListenLabel();
+    };
+
+    utter.onerror = () => {
+      isPlaying = false;
+      playBtn.classList.remove('playing');
+      playIcon.textContent = '▶';
+      playLabel.textContent = getListenLabel();
+    };
+
+    currentUtterance = utter;
+    speechSynthesis.speak(utter);
+  }
+
+  // معلومات الصوت — تساعد المستخدم يعرف أي صوت متاح
+  async function showVoiceInfo() {
+    const voices = await getVoices();
+    const sv = voices.filter(v => v.lang.toLowerCase().startsWith('sv'));
+    const ar = voices.filter(v => v.lang.toLowerCase().startsWith('ar'));
+    console.log('🔊 الأصوات السويدية المتاحة:', sv.length ? sv : 'لا يوجد');
+    console.log('🔊 الأصوات العربية المتاحة:', ar.length ? ar : 'لا يوجد');
+  }
+  if ('speechSynthesis' in window) {
+    setTimeout(showVoiceInfo, 800);
+  }
+
+  function nextVerse() {
+    if (isPlaying) {
+      speechSynthesis.cancel();
+      isPlaying = false;
+      document.getElementById('playBtn').classList.remove('playing');
+      document.getElementById('playIcon').textContent = '▶';
+      document.getElementById('playLabel').textContent = getListenLabel();
+    }
+    const list = verses[currentLang];
+    currentVerseIndex = (currentVerseIndex + 1) % list.length;
+    const v = list[currentVerseIndex];
+    const verseEl = document.getElementById('gospelVerse');
+    const refEl = document.getElementById('gospelRef');
+    verseEl.style.opacity = '0';
+    refEl.style.opacity = '0';
+    setTimeout(() => {
+      verseEl.textContent = '"' + v.text + '"';
+      refEl.textContent = v.ref;
+      verseEl.style.transition = 'opacity 0.4s ease';
+      refEl.style.transition = 'opacity 0.4s ease';
+      verseEl.style.opacity = '1';
+      refEl.style.opacity = '1';
+    }, 200);
+  }
+
+  // تحميل الأصوات (بعض المتصفحات تحتاج هذا)
+  if ('speechSynthesis' in window) {
+    speechSynthesis.onvoiceschanged = () => loadVoiceForLang(currentLang);
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('active');
+    });
+  });
+
+  // تدوير الصور عند التمرير للأسفل
+  let lastScrollY = window.scrollY;
+  let currentRotation = 0;
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const delta = scrollY - lastScrollY;
+    currentRotation += delta * 0.5;
+    lastScrollY = scrollY;
+
+    document.querySelectorAll('.spin-on-scroll').forEach(el => {
+      el.style.transform = `rotate(${currentRotation}deg)`;
+    });
+  }, { passive: true });
+
+  document.querySelectorAll('.donation-amount').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.donation-amount').forEach(a => {
+        a.style.background = 'rgba(255, 255, 255, 0.1)';
+        a.style.borderColor = 'rgba(201, 169, 97, 0.4)';
+      });
+      item.style.background = 'var(--secondary)';
+      item.style.borderColor = 'var(--secondary)';
+    });
+  });
+</script>
+
+</body>
+</html>
